@@ -47,7 +47,25 @@ POST https://export-data.cn/api/v1/skills/invoke  # Function Calling 兼容调�
 
 ## 计费
 
-- **按次计费**：每个 Skill 单价见 `GET /api/v1/skills` 的 `price_per_call`（分/次），成功返回才计费
+### Skill 单价（分/次，实时价格以 `GET /api/v1/skills` 为准）
+
+| Skill | 单价 | 说明 |
+|---|---|---|
+| `get_country_info` | 免费 | 国家市场指引（引流） |
+| `get_export_stats` | ¥0.10 | 出口统计 |
+| `query_export_data` | ¥0.20 | 出口数据查询（核心） |
+| `compare_export_data` | ¥0.30 | 跨年度对比 |
+
+### 额度包
+
+| 包 | 次数 | 价格 | 有效期 |
+|---|---|---|---|
+| 体验包 | 100 次 | ¥9.9 | 30 天 |
+| 入门包 | 1,000 次 | ¥69 | 90 天 |
+| 专业包 | 10,000 次 | ¥499 | 365 天 |
+| 企业包 | 100,000 次 | ¥3,999 | 365 天 |
+
+- **按次计费**：成功返回才计费，业务失败不扣费
 - **扣费顺序**：额度包配额（未过期）→ 预付费余额
 - **错误码**：`401 INVALID_API_KEY` · `402 INSUFFICIENT_BALANCE` · `403 KEY_DISABLED` · `404 SKILL_NOT_FOUND` · `429 RATE_LIMITED`
 
