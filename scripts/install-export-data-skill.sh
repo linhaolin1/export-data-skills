@@ -56,6 +56,6 @@ if [ -s "${SKILL_DIR}/SKILL.md" ]; then
 else
   echo "❌ 安装失败，请手动安装:" >&2
   echo "  git clone https://github.com/linhaolin1/export-data-skills.git" >&2
-  echo "  cp -r export-trade-platform/claude-skill/export-data ~/.claude/skills/" >&2
+  echo "  cp -r export-data-skills/claude-skill/export-data ~/.claude/skills/" >&2
   exit 1
 fi
