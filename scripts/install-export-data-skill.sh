@@ -4,7 +4,21 @@
 set -e
 
 SKILL_DIR="${HOME}/.claude/skills/export-data"
-RAW="https://raw.githubusercontent.com/linhaolin1/export-data-skills/master"
+# 下载源：jsdelivr CDN（国内可达）优先，raw.githubusercontent 备用
+URLS=(
+  "https://cdn.jsdelivr.net/gh/linhaolin1/export-data-skills@master"
+  "https://raw.githubusercontent.com/linhaolin1/export-data-skills/master"
+)
+
+fetch_file() { # fetch_file <相对路径> <输出文件>
+  local rel="$1" out="$2"
+  for base in "${URLS[@]}"; do
+    if curl -fsSL --connect-timeout 8 "${base}/${rel}" -o "${out}"; then
+      return 0
+    fi
+  done
+  return 1
+}
 
 echo "=============================================="
 echo "  出口数据 Skill 安装器"
@@ -18,13 +32,13 @@ echo ""
 mkdir -p "${SKILL_DIR}/scripts"
 
 echo "[1/3] 下载 Skill 定义..."
-if ! curl -fsSL "${RAW}/claude-skill/export-data/SKILL.md" -o "${SKILL_DIR}/SKILL.md"; then
+if ! fetch_file "claude-skill/export-data/SKILL.md" "${SKILL_DIR}/SKILL.md"; then
   echo "❌ 下载失败，请检查网络后重试" >&2
   exit 1
 fi
 
 echo "[2/3] 下载查询脚本..."
-curl -fsSL "${RAW}/claude-skill/export-data/scripts/query.sh" -o "${SKILL_DIR}/scripts/query.sh" || true
+fetch_file "claude-skill/export-data/scripts/query.sh" "${SKILL_DIR}/scripts/query.sh" || true
 chmod +x "${SKILL_DIR}/scripts/query.sh" 2>/dev/null || true
 
 echo "[3/3] 校验..."
@@ -42,6 +56,6 @@ if [ -s "${SKILL_DIR}/SKILL.md" ]; then
 else
   echo "❌ 安装失败，请手动安装:" >&2
   echo "  git clone https://github.com/linhaolin1/export-data-skills.git" >&2
-  echo "  cp -r export-data-skills/claude-skill/export-data ~/.claude/skills/" >&2
+  echo "  cp -r export-trade-platform/claude-skill/export-data ~/.claude/skills/" >&2
   exit 1
 fi

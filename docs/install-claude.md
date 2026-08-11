@@ -19,7 +19,7 @@ bash <(curl -sL https://raw.githubusercontent.com/linhaolin1/export-data-skills/
 
 ```bash
 git clone https://github.com/linhaolin1/export-data-skills.git
-cp -r export-data-skills/claude-skill/export-data ~/.claude/skills/
+cp -r export-trade-platform/claude-skill/export-data ~/.claude/skills/
 ```
 
 2. 验证：
